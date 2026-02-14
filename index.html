@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Conference ticket generator</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      body {
+        margin: 0;
+        background-color: hsl(248, 70%, 10%);
+        font-family: sans-serif;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 50px;
+        background-image:
+          url("assets/images/pattern-squiggly-line-top.svg"),
+          url("assets/images/pattern-squiggly-line-bottom-desktop.svg"),
+          url("assets/images/background-desktop.png");
+
+        background-repeat: no-repeat, no-repeat, no-repeat;
+
+        background-position:
+          top right,
+          bottom left,
+          center;
+
+        background-size: auto, auto, cover;
+      }
+
+      .page {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+      }
+      .title {
+        text-align: center;
+      }
+      h1 {
+        color: white;
+        font-size: 40px;
+        text-align: center;
+        line-height: 50px;
+      }
+      p {
+        color: hsl(245, 15%, 58%);
+      }
+
+      .upload {
+        color: white;
+      }
+      input {
+        background-color: rgba(255, 255, 255, 0.112);
+        border-radius: 10px;
+        height: 50px;
+        width: 450px;
+        padding-left: 15px;
+        border: 1px solid white;
+        color: white;
+      }
+
+      .error {
+        display: none;
+        color: hsl(7, 71%, 60%);
+      }
+      button {
+        margin-top: 25px;
+        width: 100%;
+        height: 50px;
+        border-radius: 10px;
+        border: none;
+        background-color: hsl(7, 88%, 67%);
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: hsl(7, 82%, 62%);
+
+        color: white;
+      }
+      .info {
+        margin-top: 30px;
+      }
+      .image-upload {
+        border: 2px dashed rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        background-color: rgba(255, 255, 255, 0.05);
+        cursor: pointer;
+        color: gainsboro;
+        transition: border-color 0.3s ease;
+        position: relative;
+      }
+      .fileInput {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      .ticket {
+        margin: 80px auto;
+        width: 600px;
+        height: 250px;
+        display: flex;
+        justify-content: space-between;
+        background: url("assets/images/pattern-ticket.svg") no-repeat center;
+        background-size: cover;
+        border-radius: 20px;
+        padding: 30px;
+        color: white;
+      }
+
+      .ticket-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .ticket-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .ticket-header h3 {
+        margin: 5px;
+      }
+
+      .ticket-header p {
+        font-size: 14px;
+        color: hsl(245, 15%, 58%);
+      }
+
+      .ticket-user {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .imageresult {
+        width: 70px;
+        height: 70px;
+        border-radius: 12px;
+      }
+
+      .git {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .ticket-right {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(90deg);
+        font-size: 25px;
+      }
+      .ticketpage {
+        display: none;
+      }
+      .yourname {
+        line-height: 5px;
+      }
+      .redtext1 {
+        color: hsl(7, 88%, 67%);
+      }
+      .redtext2 {
+        color: hsl(7, 88%, 67%);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="logo">
+      <img src="assets/images/logo-full.svg" />
+    </div>
+
+    <div class="page">
+      <div class="title">
+        <h1>
+          Your Journey to Coding Conf<br />
+          2025 Starts Here!
+        </h1>
+        <p>Secure your spot at next year's biggest coding conference.</p>
+      </div>
+      <div class="info">
+        <div class="image-upload">
+          <input type="file" class="fileInput" />
+          <div class="upload-icon-box">
+            <img src="assets/images/icon-upload.svg" alt="Upload" />
+          </div>
+          <p>Drag and drop or click to upload</p>
+        </div>
+        <p class="small-text">
+          Upload your photo (JPG or PNG, max size: 500KB).
+        </p>
+        <div class="upload">
+          <h4>Full name</h4>
+          <input class="nameInput" type="text" />
+          <p class="error">Please enter a valid full name</p>
+        </div>
+        <div class="upload">
+          <h4>Email Address</h4>
+          <input
+            style="padding: 10px"
+            class="addressInput"
+            type="text"
+            placeholder="example@email.com"
+          />
+          <p class="error">Please enter a valid email address</p>
+        </div>
+        <div class="upload">
+          <h4>Github username</h4>
+          <input class="githubInput" type="text" placeholder="@yourusername" />
+          <p class="error">Please enter a valid github username</p>
+        </div>
+
+        <button class="btn" type="submit">Generate My Ticket</button>
+      </div>
+    </div>
+    <div class="ticketpage">
+      <h1>
+        Congrats, <span class="redtext1"></span> ! <br />
+        Your ticket is ready.
+      </h1>
+      <p style="text-align: center; font-size: 25px">
+        We've emailed you ticket to <br /><span class="redtext2"> </span>
+        and will send updates in the run up to the event
+      </p>
+      <div class="ticket">
+        <div class="ticket-left">
+          <div class="ticket-header">
+            <img src="assets/images/logo-mark.svg" class="logo-small" />
+            <div>
+              <h3 style="font-size: 25px">Coding Conf</h3>
+              <p>Jan 31, 2025 / Austin, TX</p>
+            </div>
+          </div>
+
+          <div class="ticket-user">
+            <img class="imageresult" src="assets/images/image-avatar.jpg" />
+            <div class="yourname">
+              <h2 class="nameResult">Jonatan Kristof</h2>
+              <div class="git">
+                <img src="assets/images/icon-github.svg" />
+                <p class="githubResult">@jonatankristof0101</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket-right">
+          <p>#01609</p>
+        </div>
+      </div>
+    </div>
+    <script>
+      const page = document.querySelector(".page");
+      const ticketPage = document.querySelector(".ticketpage");
+
+      const nameInput = document.querySelector(".nameInput");
+      const addressInput = document.querySelector(".addressInput");
+      const githubInput = document.querySelector(".githubInput");
+      const nameResult = document.querySelector(".nameResult");
+      const githubResult = document.querySelector(".githubResult");
+      const imageInput = document.querySelector(".fileInput");
+      const redtext1 = document.querySelector(".redtext1");
+      const redtext2 = document.querySelector(".redtext2");
+
+      const btn = document.querySelector(".btn");
+
+      btn.addEventListener("click", function () {
+        page.style.display = "none";
+        ticketPage.style.display = "block";
+
+        if (
+          nameInput.value.trim() === "" ||
+          addressInput.value.trim() === "" ||
+          githubInput.value.trim() === ""
+        ) {
+          alert("Please fill all fields!");
+          return;
+        }
+
+        redtext1.textContent = nameInput.value;
+        redtext2.textContent = addressInput.value;
+        nameResult.textContent = nameInput.value;
+        githubResult.textContent = githubInput.value;
+
+        let imageResult = document.querySelector(".imageresult");
+
+        if (imageInput.files.length > 0) {
+          let file = imageInput.files[0];
+          let imageURL = URL.createObjectURL(file);
+
+          imageResult.setAttribute("src", imageURL);
+          console.log(imageURL);
+        }
+      });
+    </script>
+  </body>
+</html>
